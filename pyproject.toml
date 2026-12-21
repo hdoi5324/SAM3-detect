@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sam3-exemplar-detect"
-version = "1.1.0"
+version = "1.2.0"
 description = "SAM3 exemplar detect/segment bot for Squidle+ (sqbot)"
 license = { text = "Apache-2.0" }
 readme = "README.md"
@@ -24,6 +24,7 @@ dependencies = [
     "opencv-python-headless",
     "scikit-image",
     "sam3",
+    "sam3-fsod",  # the SAM3 core (sam3_exemplar, sam3_override): public package, pinned by tag below
     "torch",
     "torchvision",
 ]
@@ -38,5 +39,6 @@ explicit = true
 
 [tool.uv.sources]
 sam3 = { git = "https://github.com/facebookresearch/sam3" }
+sam3-fsod = { git = "https://github.com/hdoi5324/SAM3-FSOD", tag = "v0.1.0" }
 torch = { index = "pytorch-cu124" }
 torchvision = { index = "pytorch-cu124" }

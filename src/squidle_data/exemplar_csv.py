@@ -1,8 +1,9 @@
 """Squidle CSV exemplar loading (PRIVATE adapter — never exported to SAM3-FSOD).
 
-Moved out of ``file_exemplars`` so the COCO/file exemplar core stays
-Squidle-free. ``file_exemplars.load_exemplar_annotations`` dispatches here
-lazily for ``annotation_file_type="squidle"``.
+Lives in ``squidle_data`` (not ``sam3_exemplar``) so the SAM3 core has one
+owner, the public SAM3-FSOD package; this adapter uses only its public API.
+``file_exemplars.load_exemplar_annotations`` dispatches here lazily for
+``annotation_file_type="squidle"``.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from typing import Any, List, Optional, Tuple
 
 import pandas as pd
 
-from sam3_exemplar.exemplar_data import squidle_row_norm_geometry
+from sam3_exemplar.exemplar_data import row_norm_geometry
 from sam3_exemplar.file_exemplars import DEFAULT_IMAGE_CACHE_DIR
 from sam3_exemplar.geometry import append_exemplar_geometry
 
@@ -78,7 +79,7 @@ def squidle_negative_exemplars_for_image(
         except (TypeError, ValueError):
             continue
         if poly_col and pd.notna(row.get(poly_col)):
-            x, y, vertices = squidle_row_norm_geometry(
+            x, y, vertices = row_norm_geometry(
                 row["point.x"], row["point.y"], row[poly_col], clip=True
             )
             if vertices:
@@ -209,7 +210,7 @@ def load_squidle_exemplar_annotations(
                 continue
 
             if poly_col and pd.notna(row.get(poly_col)):
-                x, y, vertices = squidle_row_norm_geometry(
+                x, y, vertices = row_norm_geometry(
                     row["point.x"], row["point.y"], row[poly_col], clip=True
                 )
                 if vertices:

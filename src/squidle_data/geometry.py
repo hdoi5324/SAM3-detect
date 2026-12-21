@@ -16,8 +16,10 @@ from sam3_exemplar.geometry import (  # noqa: F401
     offsets_to_norm_vertices,
     parse_polygon_rel,
     polygon_area_pixels,
-    squidle_offsets_to_norm_vertices,
 )
+
+# Squidle-era name; the core (and public SAM3-FSOD) calls it offsets_to_norm_vertices.
+squidle_offsets_to_norm_vertices = offsets_to_norm_vertices
 
 COL_LIKELIHOOD = "likelihood"
 

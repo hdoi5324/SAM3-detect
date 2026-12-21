@@ -16,19 +16,20 @@ from sqbot_framework.media_annotator import MediaAnnotator
 from sqbot_framework.masks import check_polygon, clean_polygon, mask_to_polygon
 from sqbot_framework.results import UnitResult
 
-from sam3_exemplar import (
+# The SAM3 core comes from the public SAM3-FSOD package (submodules, not its
+# package __init__); the Squidle+ exemplar builder is this package's own adapter.
+from sam3_exemplar.images import autocast_scope
+from sam3_exemplar.model import (
     Sam3InferenceConfig,
     Sam3ModelConfig,
-    autocast_scope,
-    build_exemplars_by_label_id_from_df,
     configure_torch_for_sam3,
-    encode_exemplar_prompts,
-    feature_map_size,
     load_sam3_model,
     make_processor,
     resolve_autocast_dtype,
 )
+from sam3_exemplar.prompts import encode_exemplar_prompts, feature_map_size
 from squidle_data import load_squidle_annotations_to_df
+from squidle_data.exemplars import build_exemplars_by_label_id_from_df
 
 configure_torch_for_sam3()
 

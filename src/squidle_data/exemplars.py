@@ -21,7 +21,7 @@ from sam3_exemplar.exemplar_data import (
     append_negative_geometry_lists,
     append_positive_geometry_to_entry,
     get_or_create_media_entry,
-    squidle_row_norm_geometry,
+    row_norm_geometry,
 )
 from squidle_data.geometry import append_exemplar_geometry
 
@@ -208,7 +208,7 @@ def _collect_exemplar_annotations(df_label: pd.DataFrame, sqapi) -> list[dict]:
         media_type = squidle_media_type_name(sqapi, int(media_id))
 
         if media_type == "image":
-            x, y, polygon = squidle_row_norm_geometry(
+            x, y, polygon = row_norm_geometry(
                 row["point.x"], row["point.y"], row["point.polygon"], clip=False
             )
             if polygon is None:
@@ -390,7 +390,7 @@ def build_exemplars_by_label_id_from_df(
                 neg_data = neg_data.sample(n=min(n_negative, len(neg_data)), random_state=42)
                 neg_bboxes, neg_points, neg_polygons = [], [], []
                 for _, a in neg_data.iterrows():
-                    x, y, polygon = squidle_row_norm_geometry(
+                    x, y, polygon = row_norm_geometry(
                         a["point.x"], a["point.y"], a["point.polygon"], clip=False
                     )
                     if polygon is None:
