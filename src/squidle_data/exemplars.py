@@ -10,9 +10,8 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 import pandas as pd
 from PIL import Image
-from sqapi_contrib.media_image import fetch_media_image
-from sqapi_contrib.media_metadata import parse_media_data
-from sqapi_contrib.wms import get_wms_bbox_for_point, load_wms_tile_image
+from sqbot_framework.media_metadata import parse_media_data
+from sqbot_framework.wms import fetch_media_image, get_wms_bbox_for_point, load_wms_tile_image
 from sqbot_framework.handlers import WmsConfig
 from sqbot_framework.handlers.coordinates import LonLatBbox, wms_storage_polygon_to_tile_norm
 from sqbot_framework.handlers.tile_quality import assess_tile_rgb
